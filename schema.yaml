@@ -1,0 +1,76 @@
+components:
+  schemas:
+    TranscriptSegment:
+      type: object
+      description: Single segment of the video transcript.
+      properties:
+        text:
+          type: string
+          description: Transcript text for this segment.
+          example: "Vas a decir, \"Te amo\" y vas a mentir en"
+        startMs:
+          type: string
+          description: Milliseconds from the start of the video (as string).
+          example: "880"
+        endMs:
+          type: string
+          description: Milliseconds to the end of this segment (as string).
+          example: "3879"
+        startTimeText:
+          type: string
+          description: Human-readable time position (mm:ss or similar).
+          example: "0:00"
+      required:
+        - text
+        - startMs
+        - endMs
+        - startTimeText
+
+    TranscriptResponse:
+      type: object
+      description: Transcript API response for a single YouTube video.
+      properties:
+        success:
+          type: boolean
+          description: Indicates if transcript retrieval was successful.
+          example: true
+        credits_remaining:
+          type: integer
+          format: int32
+          description: Number of API credits remaining for the client.
+          example: 25011
+        videoId:
+          type: string
+          description: YouTube video ID.
+          example: "uDJMQqJ67E8"
+        type:
+          type: string
+          description: Resource type (e.g. "video").
+          example: "video"
+        url:
+          type: string
+          format: uri
+          description: Full URL of the video.
+          example: "https://youtu.be/uDJMQqJ67E8?si=cPYd4ThPxOoXwl_3"
+        language:
+          type: string
+          description: Detected language of the video transcript.
+          example: "Spanish"
+        transcript:
+          type: array
+          description: Full transcript split into time-coded segments.
+          items:
+            $ref: "#/components/schemas/TranscriptSegment"
+        transcript_only_text:
+          type: array
+          description: Full transcript text as a single concatenated string, preserving all segments.
+          items:
+            type: string
+          example: ["Vas a decir, \"Te amo\" y vas a mentir en una de las mentiras más peligrosas que virás en tu vida..."]
+      required:
+        - success
+        - credits_remaining
+        - videoId
+        - type
+        - url
+        - transcript
