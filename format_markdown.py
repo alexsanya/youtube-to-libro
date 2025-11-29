@@ -30,7 +30,7 @@ async def format_single_file(
             # Format with OpenAI via PydanticAI
             prompt = f"Format this text in Markdown, don't use emoji and don't output anything else:\n\n{text}"
             result = await agent.run(prompt)
-            formatted_text = result.data
+            formatted_text = result.output
 
             # Ensure output directory exists
             output_path.parent.mkdir(exist_ok=True)
