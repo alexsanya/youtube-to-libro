@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "19-0yWZdLNzKXg.md",
+                "file": "book.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "19-0yWZdLNzKXg"
+              "title": "book"
             }
           }
         ]
@@ -94,7 +94,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "19-0yWZdLNzKXg.md",
+                "file": "book.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -104,7 +104,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "Backlinks for 19-0yWZdLNzKXg"
+              "title": "Backlinks for book"
             }
           },
           {
@@ -113,12 +113,12 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "19-0yWZdLNzKXg.md",
+                "file": "book.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
               "icon": "links-going-out",
-              "title": "Outgoing links from 19-0yWZdLNzKXg"
+              "title": "Outgoing links from book"
             }
           },
           {
@@ -156,13 +156,13 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "19-0yWZdLNzKXg.md",
+                "file": "book.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "Outline of 19-0yWZdLNzKXg"
+              "title": "Outline of book"
             }
           }
         ]
@@ -220,12 +220,13 @@
   },
   "active": "80f841c015ec2fce",
   "lastOpenFiles": [
+    "19-0yWZdLNzKXg.md",
+    "book.md",
     "18-4Ss4UlEsSVk.md",
     "17-2FDg5kU7IZY.md",
     "16-nobFXvVYwY0.md",
     "15-9cxJoOU-okk.md",
     "14-dBgPVfAmMt4.md",
-    "19-0yWZdLNzKXg.md",
     "13-ecVAOdrm7A8.md",
     "12-nIa9HY9CeLg.md",
     "11-kQFwOxZ3YnE.md",
