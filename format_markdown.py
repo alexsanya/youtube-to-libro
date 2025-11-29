@@ -5,6 +5,8 @@ from pathlib import Path
 import aiofiles
 from dotenv import load_dotenv
 from pydantic_ai import Agent
+from pydantic_ai.models.openai import OpenAIChatModel
+from pydantic_ai.providers.openrouter import OpenRouterProvider
 
 
 async def format_single_file(
@@ -61,15 +63,25 @@ async def main():
     """Main orchestrator"""
     # Load environment
     load_dotenv()
-    api_key = os.getenv("OPENAI_API_KEY")
+    api_key = os.getenv("OPENROUTER_API_KEY")
+    base_url = os.getenv("OPENROUTER_BASE_URL")
 
     if not api_key:
-        print("ERROR: OPENAI_API_KEY not found in .env file")
+        print("ERROR: OPENROUTER_API_KEY not found in .env file")
         return
+
+    # Create OpenRouter provider
+    provider = OpenRouterProvider(api_key=api_key)
+
+    # Create model with OpenRouter provider
+    model = OpenAIChatModel(
+        "google/gemini-3-pro-preview",
+        provider=provider,
+    )
 
     # Create PydanticAI agent
     agent = Agent(
-        model="openai:gpt-4o",
+        model=model,
         system_prompt=(
             "You are a text formatter. Format the provided text in Markdown. "
             "Do not use emoji. Do not add any commentary or explanation. "
